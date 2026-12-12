@@ -2,9 +2,52 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/brightpath-foundation", "destination": "https://brightpathfoundation.ca/", "permanent": true },
-    { "source": "/brightpath-foundation/:path*", "destination": "https://brightpathfoundation.ca/:path*", "permanent": true },
-    { "source": "/david-martin-website", "destination": "https://david-martin.ca/", "permanent": true },
-    { "source": "/david-martin-website/:path*", "destination": "https://david-martin.ca/:path*", "permanent": true }
+    {
+      "source": "/brightpath-foundation",
+      "destination": "https://brightpathfoundation.ca/",
+      "permanent": true
+    },
+    {
+      "source": "/brightpath-foundation/:path*",
+      "destination": "https://brightpathfoundation.ca/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/david-martin-website",
+      "destination": "https://david-martin.ca/",
+      "permanent": true
+    },
+    {
+      "source": "/david-martin-website/:path*",
+      "destination": "https://david-martin.ca/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+        }
+      ]
+    }
   ]
 }
